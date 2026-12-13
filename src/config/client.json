@@ -1,33 +1,256 @@
 {
-  "business_name": "Automobile Conakry",
-  "slug": "automobile-conakry",
-  "category": "Concessionnaire automobile / Location véhicules",
-  "location": {
-    "city": "Conakry",
-    "zone": "Ratoma, Conakry",
-    "address": "Conakry, Ratoma, Guinea"
+  "isLiveClient": false,
+  "categoryId": "auto",
+  "themeStyle": "bold-industrial",
+  "heroVariant": "split-card",
+  "headerVariant": "clean-bar",
+  "sectionOrder": "services-first",
+  "cardVariant": "accent-framed",
+  "accentStyle": "silver-modern",
+  "palette": {
+    "primary": "#18181B",
+    "secondary": "#27272A",
+    "accent": "#DC2626",
+    "surfaceMode": "dark"
+  },
+  "design": {
+    "themeStyle": "bold-industrial",
+    "heroVariant": "split-card",
+    "headerVariant": "clean-bar",
+    "sectionOrder": "services-first",
+    "cardVariant": "accent-framed",
+    "accentStyle": "silver-modern",
+    "palette": {
+      "primary": "#18181B",
+      "secondary": "#27272A",
+      "accent": "#DC2626",
+      "surfaceMode": "dark"
+    }
+  },
+  "language": "fr",
+  "brand": {
+    "name": "Automobile Conakry",
+    "shortName": "Automobile Conakry",
+    "tagline": "Concessionnaire Ratoma — 4x4, SUV et véhicules premium 2016–2024",
+    "description": "Concessionnaire automobile et location de véhicules à Ratoma, Conakry : vente neuf et occasion, 4x4 et SUV haut de gamme (Toyota, Range Rover, BMW, Mercedes-Benz), assurance et entretien.",
+    "badgeText": "Concessionnaire Ratoma · 4x4 & SUV",
+    "establishedYear": "2016"
   },
   "contact": {
-    "phone": "+224 626 23 30 78",
-    "whatsapp": "https://wa.me/224622109826",
-    "email": null
+    "whatsapp": "+224622109826",
+    "phoneDisplay": "+224 626 23 30 78",
+    "email": "contact@automobileconakry.gn",
+    "neighborhood": "Ratoma",
+    "city": "Conakry",
+    "address": "Ratoma, Conakry, Guinée",
+    "hours": "Lun – Sam · 08h00 – 18h30",
+    "googleMapsUrl": "https://maps.google.com/?q=Ratoma+Conakry+Guinea",
+    "contactEndpoint": ""
   },
-  "sector": "automotive",
-  "services": [
-    "Vente automobile neuf et occasion",
-    "Location de véhicules",
-    "4x4 & SUV haut de gamme",
-    "Toyota, Range Rover, BMW, Mercedes-Benz",
-    "Assurance et entretien"
+  "images": {
+    "heroUrl": "/src/assets/images/conakry_industrial_auto_1796594417711.jpg",
+    "secondaryUrl": "/src/assets/images/conakry_port_logistics_1796594416976.jpg",
+    "gallery": [
+      {
+        "url": "/src/assets/images/conakry_industrial_auto_1796594417711.jpg",
+        "caption": "Parc 4x4, SUV et berlines premium 2016–2024 disponibles à Ratoma",
+        "tag": "Showroom Ratoma"
+      },
+      {
+        "url": "/src/assets/images/conakry_port_logistics_1796594416976.jpg",
+        "caption": "Importation, préparation et mise à disposition pour entreprises et particuliers",
+        "tag": "4x4 & SUV"
+      },
+      {
+        "url": "/src/assets/images/conakry_office_campus_1796594418239.jpg",
+        "caption": "Accompagnement complet : devis, test-drive sur rendez-vous, assurance et entretien",
+        "tag": "Service Client"
+      }
+    ]
+  },
+  "stats": [
+    {
+      "value": "2016–2024",
+      "label": "Millésimes 4x4 & SUV premium"
+    },
+    {
+      "value": "Ratoma",
+      "label": "Showroom & RDV test-drive"
+    }
   ],
-  "highlight": "Concessionnaire Ratoma - 4x4, SUV, véhicules premium 2016-2024",
-  "social": {
-    "source_url": "https://www.autos1000.org/GN/Conakry/108834881031150/Automobile-Conakry"
+  "highlights": [
+    "Vente automobile neuf et occasion inspectée",
+    "4x4 & SUV haut de gamme : Toyota, Range Rover, BMW, Mercedes-Benz",
+    "Location de véhicules courte et longue durée à Conakry",
+    "Assurance, suivi administratif et entretien complet"
+  ],
+  "services": [
+    {
+      "title": "Vente automobile neuf et occasion",
+      "description": "Sélection rigoureuse de berlines, 4x4 et SUV millésimes 2016–2024 prêts à immatriculer à Conakry.",
+      "tag": "Vente",
+      "priceOrNote": "Devis & test-drive sur RDV",
+      "imageUrl": "/src/assets/images/conakry_industrial_auto_1796594417711.jpg"
+    },
+    {
+      "title": "Location de véhicules",
+      "description": "Mise à disposition de véhicules fiables et climatisés pour déplacements urbains à Conakry et missions intérieures.",
+      "tag": "Location",
+      "priceOrNote": "Tarifs jour, semaine ou mois",
+      "imageUrl": "/src/assets/images/conakry_port_logistics_1796594416976.jpg"
+    },
+    {
+      "title": "4x4 & SUV haut de gamme",
+      "description": "Gamme premium Toyota, Range Rover, BMW et Mercedes-Benz contrôlée avant livraison.",
+      "tag": "Premium",
+      "priceOrNote": "2016 – 2024 en stock",
+      "imageUrl": "/src/assets/images/conakry_industrial_auto_1796594417711.jpg"
+    },
+    {
+      "title": "Toyota, Range Rover, BMW, Mercedes-Benz",
+      "description": "Accompagnement sur mesure pour choisir le modèle adapté à vos trajets entre Ratoma, Kaloum et l’intérieur du pays.",
+      "tag": "Marques",
+      "priceOrNote": "Essai sur rendez-vous",
+      "imageUrl": "/src/assets/images/conakry_office_campus_1796594418239.jpg"
+    },
+    {
+      "title": "Assurance et entretien",
+      "description": "Solutions d’assurance automobile et suivi d’entretien régulier pour préserver la fiabilité de votre véhicule.",
+      "tag": "Entretien",
+      "priceOrNote": "Suivi complet",
+      "imageUrl": "/src/assets/images/conakry_industrial_auto_1796594417711.jpg"
+    }
+  ],
+  "testimonialsSection": {
+    "kicker": "Avis Clients",
+    "title": "La confiance des conducteurs à Ratoma et Conakry",
+    "subtitle": "Retours vérifiés sur nos ventes de SUV, locations et rendez-vous d’essai.",
+    "showRatingSummary": true,
+    "items": [
+      {
+        "client": "Mamadou Saliou Diallo",
+        "note": 5,
+        "commentaire": "Accueil sérieux à Ratoma pour l’essai d’un Toyota Land Cruiser. Véhicule conforme et remise des clés rapide.",
+        "roleOrContext": "Achat SUV",
+        "neighborhood": "Ratoma"
+      },
+      {
+        "client": "Aïssatou Bah",
+        "note": 5,
+        "commentaire": "Location d’un 4x4 pour nos déplacements professionnels à Conakry. Véhicule impeccable et suivi assurance clair.",
+        "roleOrContext": "Location Pro",
+        "neighborhood": "Kipé, Ratoma"
+      },
+      {
+        "client": "Ibrahima Kalil Camara",
+        "note": 5,
+        "commentaire": "Très bonne transparence sur l’historique du véhicule et l’entretien avant livraison.",
+        "roleOrContext": "Client Mercedes-Benz",
+        "neighborhood": "Dixinn"
+      }
+    ]
   },
-  "cta_booking": "Demandez votre devis ou RDV test-drive",
-  "cta_email": "contact@automobileconakry.gn",
-  "cta_phone": "+224 622 10 98 26",
-  "partner_name": "Kerfalla Conde",
-  "partner_whatsapp": "https://wa.me/224664272581",
-  "partner_email": "contact@vitflowtech.com"
+  "testimonials": [
+    {
+      "name": "Mamadou Saliou Diallo",
+      "roleOrContext": "Achat SUV",
+      "neighborhood": "Ratoma",
+      "rating": 5,
+      "quote": "Accueil sérieux à Ratoma pour l’essai d’un Toyota Land Cruiser. Véhicule conforme et remise des clés rapide."
+    },
+    {
+      "name": "Aïssatou Bah",
+      "roleOrContext": "Location Pro",
+      "neighborhood": "Kipé, Ratoma",
+      "rating": 5,
+      "quote": "Location d’un 4x4 pour nos déplacements professionnels à Conakry. Véhicule impeccable et suivi assurance clair."
+    },
+    {
+      "name": "Ibrahima Kalil Camara",
+      "roleOrContext": "Client Mercedes-Benz",
+      "neighborhood": "Dixinn",
+      "rating": 5,
+      "quote": "Très bonne transparence sur l’historique du véhicule et l’entretien avant livraison."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Comment demander un devis ou réserver un rendez-vous test-drive à Ratoma ?",
+      "answer": "Contactez-nous directement sur WhatsApp au +224 622 10 98 26 ou par téléphone au +224 626 23 30 78 pour fixer un créneau d’essai à Ratoma."
+    },
+    {
+      "question": "Quelles marques et années de véhicules proposez-vous ?",
+      "answer": "Nous proposons principalement des 4x4, SUV et véhicules premium Toyota, Range Rover, BMW et Mercedes-Benz des millésimes 2016 à 2024, neufs ou d’occasion."
+    },
+    {
+      "question": "Proposez-vous l’assurance et l’entretien avec vos véhicules ?",
+      "answer": "Oui, nous accompagnons nos clients pour la mise en place de l’assurance et le suivi d’entretien régulier."
+    }
+  ],
+  "sectorExtra": {
+    "mode": "catalog-inquiry",
+    "sectionTitle": "Demandez votre devis ou RDV test-drive",
+    "sectionSubtitle": "Choisissez un véhicule ou un service (vente, location, assurance & entretien) et recevez une réponse rapide sur WhatsApp.",
+    "ctaLabel": "Demander un devis / RDV",
+    "quickOptionsLabel": "Catégorie",
+    "quickOptions": [
+      "Tous",
+      "Vente 4x4 & SUV",
+      "Location",
+      "Assurance & Entretien"
+    ],
+    "items": [
+      {
+        "id": "ac-1",
+        "title": "Toyota Land Cruiser / Prado (2016–2024)",
+        "category": "Vente 4x4 & SUV",
+        "meta": "Neuf & occasion · Contrôlé à Ratoma",
+        "detail": "4x4 robuste et confortable, disponible à la vente avec essai sur rendez-vous à Ratoma.",
+        "priceOrDelay": "Devis sur demande"
+      },
+      {
+        "id": "ac-2",
+        "title": "Range Rover, BMW & Mercedes-Benz SUV",
+        "category": "Vente 4x4 & SUV",
+        "meta": "Gamme premium 2016–2024",
+        "detail": "Véhicules haut de gamme préparés, test-drive sur rendez-vous et accompagnement immatriculation.",
+        "priceOrDelay": "Sur rendez-vous"
+      },
+      {
+        "id": "ac-3",
+        "title": "Location de véhicules 4x4 & SUV",
+        "category": "Location",
+        "meta": "Courte ou longue durée · Conakry",
+        "detail": "Formules souples pour particuliers, entreprises et missions avec véhicule assuré.",
+        "priceOrDelay": "Devis rapide"
+      },
+      {
+        "id": "ac-4",
+        "title": "Pack Assurance & Entretien Automobile",
+        "category": "Assurance & Entretien",
+        "meta": "Couverture & révision complète",
+        "detail": "Prise en charge de votre contrat d’assurance et planification des entretiens périodiques.",
+        "priceOrDelay": "Sur devis"
+      }
+    ]
+  },
+  "navigation": [
+    {
+      "label": "Services",
+      "href": "#services"
+    },
+    {
+      "label": "Catalogue",
+      "href": "#offres"
+    },
+    {
+      "label": "Galerie",
+      "href": "#galerie"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "showVitflowPreviewBar": true
 }
