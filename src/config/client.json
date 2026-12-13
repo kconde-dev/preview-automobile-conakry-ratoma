@@ -1,0 +1,33 @@
+{
+  "business_name": "Automobile Conakry",
+  "slug": "automobile-conakry",
+  "category": "Concessionnaire automobile / Location véhicules",
+  "location": {
+    "city": "Conakry",
+    "zone": "Ratoma, Conakry",
+    "address": "Conakry, Ratoma, Guinea"
+  },
+  "contact": {
+    "phone": "+224 626 23 30 78",
+    "whatsapp": "https://wa.me/224622109826",
+    "email": null
+  },
+  "sector": "automotive",
+  "services": [
+    "Vente automobile neuf et occasion",
+    "Location de véhicules",
+    "4x4 & SUV haut de gamme",
+    "Toyota, Range Rover, BMW, Mercedes-Benz",
+    "Assurance et entretien"
+  ],
+  "highlight": "Concessionnaire Ratoma - 4x4, SUV, véhicules premium 2016-2024",
+  "social": {
+    "source_url": "https://www.autos1000.org/GN/Conakry/108834881031150/Automobile-Conakry"
+  },
+  "cta_booking": "Demandez votre devis ou RDV test-drive",
+  "cta_email": "contact@automobileconakry.gn",
+  "cta_phone": "+224 622 10 98 26",
+  "partner_name": "Kerfalla Conde",
+  "partner_whatsapp": "https://wa.me/224664272581",
+  "partner_email": "contact@vitflowtech.com"
+}
