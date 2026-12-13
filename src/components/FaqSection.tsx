@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, MessageCircle } from 'lucide-react';
+import { ChevronDown, ChevronsUpDown, MessageCircle } from 'lucide-react';
 import type { ResolvedClientConfig } from '../types/client';
 import type { ThemeTokens } from '../utils/themeEngine';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
@@ -12,7 +12,7 @@ interface FaqSectionProps {
 
 export function FaqSection({ config, tokens }: FaqSectionProps) {
   const { faqs, brand, contact, language, palette } = config;
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndices, setOpenIndices] = useState<number[]>([0]);
   const { ref: introRef, isVisible: introVisible } = useRevealOnScroll<HTMLDivElement>();
   const { ref: faqCardRef, isVisible: faqVisible, reducedMotion } = useRevealOnScroll<HTMLDivElement>();
   const isEn = language === 'en';
@@ -25,19 +25,30 @@ export function FaqSection({ config, tokens }: FaqSectionProps) {
   const cardSurface = isDark ? tokens.surfaceCardDark : tokens.surfaceCardLight;
   const mutedText = isDark ? 'text-zinc-300' : 'text-zinc-600';
   const dividerClass = isDark ? tokens.borderDark : tokens.borderLight;
+  const allOpen = openIndices.length === faqs.length;
+
+  const toggleIndex = (idx: number) => {
+    setOpenIndices((prev) =>
+      prev.includes(idx) ? prev.filter((item) => item !== idx) : [...prev, idx]
+    );
+  };
+
+  const toggleAll = () => {
+    setOpenIndices(allOpen ? [] : faqs.map((_, idx) => idx));
+  };
 
   return (
     <section id="faq" className="scroll-mt-24 py-12 sm:py-16 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div
           ref={introRef}
-          className={`lg:col-span-5 space-y-2.5 ${
+          className={`lg:col-span-5 space-y-3 ${
             !reducedMotion ? `reveal-item ${introVisible ? 'is-revealed' : ''}` : ''
           }`}
         >
           <p className={`inline-flex items-center gap-2 ${tokens.kickerClass}`} style={{ color: 'var(--brand-accent)' }}>
             <span className="inline-flex items-center gap-1.5" aria-hidden="true">
-              <span className="w-1.5 h-1.5 rotate-45 border border-[#D4AF37]/80 bg-gradient-to-br from-[#D4AF37] to-[#CBD5E1] shadow-[0_0_8px_rgba(212,175,55,0.7)]" />
+              <span className="w-1.5 h-1.5 rotate-45 border border-[#D4AF37]/80 bg-gradient-to-br from-[#D4AF37] to-[#CBD5E1]" />
               <span className="inline-block w-4 h-[1.5px] rounded-full bg-gradient-to-r from-[#D4AF37] to-[#CBD5E1]" />
             </span>
             <span>{isEn ? 'Frequently Asked Questions' : 'Questions fréquentes'}</span>
@@ -46,14 +57,54 @@ export function FaqSection({ config, tokens }: FaqSectionProps) {
             className={`font-display text-2xl sm:text-3xl font-bold text-balance ${tokens.headingTracking}`}
           >
             {isEn
-              ? `Practical answers before contacting ${brand.shortName}`
-              : `Informations pratiques avant votre demande`}
+              ? `Practical answers before visiting ${brand.shortName}`
+              : `Informations pratiques avant votre visite à Ratoma`}
           </h2>
           <p className={`text-sm sm:text-base leading-relaxed ${mutedText}`}>
             {isEn
-              ? 'Hours, intervention zones in Conakry, and payment or booking details.'
-              : 'Délais, zones couvertes à Conakry et modalités simples de prise en charge.'}
+              ? 'Test-drives, paperwork verification, rental terms, and after-sales maintenance.'
+              : 'Essais routiers, carte grise, formules de location et suivi entretien.'}
           </p>
+
+          <div className="pt-2 flex flex-wrap items-center gap-2.5">
+            {faqs.length > 1 && (
+              <button
+                type="button"
+                onClick={toggleAll}
+                className={`inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 text-xs font-semibold border ${dividerClass} hover:border-[#D4AF37]/60 hover:bg-black/5 dark:hover:bg-white/5 transition-all ${tokens.radiusButton}`}
+              >
+                <ChevronsUpDown className="w-3.5 h-3.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                <span>
+                  {allOpen
+                    ? isEn
+                      ? 'Collapse all'
+                      : 'Tout réduire'
+                    : isEn
+                      ? 'Expand all'
+                      : 'Tout développer'}
+                </span>
+              </button>
+            )}
+
+            <a
+              href={buildWhatsAppUrl(
+                contact.whatsapp,
+                isEn
+                  ? `Hello ${brand.shortName}, I have a question before visiting your Ratoma showroom.`
+                  : `Bonjour ${brand.shortName}, j’ai une question avant de passer au showroom à Ratoma.`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 text-xs font-semibold border border-white/20 transition-all hover:opacity-95 ${tokens.radiusButton}`}
+              style={{
+                backgroundColor: isDark ? 'var(--brand-accent)' : 'var(--brand-primary)',
+                color: isDark ? 'var(--brand-on-accent)' : 'var(--brand-on-primary)',
+              }}
+            >
+              <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{isEn ? 'Ask on WhatsApp' : 'Poser une question'}</span>
+            </a>
+          </div>
         </div>
 
         <div
@@ -64,16 +115,8 @@ export function FaqSection({ config, tokens }: FaqSectionProps) {
           style={!reducedMotion ? { transitionDelay: '90ms' } : undefined}
         >
           <div className="absolute inset-x-0 top-0 h-[1.5px] luxe-hairline" aria-hidden="true" />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 w-3.5 h-3.5 border-t-2 border-l-2 border-[#D4AF37]/45 rounded-tl-[inherit]"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 right-0 w-3.5 h-3.5 border-b-2 border-r-2 border-[#CBD5E1]/45 rounded-br-[inherit]"
-          />
           {faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
+            const isOpen = openIndices.includes(idx);
             return (
               <div
                 key={faq.question}
@@ -81,9 +124,9 @@ export function FaqSection({ config, tokens }: FaqSectionProps) {
               >
                 <button
                   type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  onClick={() => toggleIndex(idx)}
                   aria-expanded={isOpen}
-                  className="w-full min-h-[56px] px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-black/[0.02] dark:hover:bg-white/[0.03] active:scale-[0.97] transition-all duration-150"
+                  className="w-full min-h-[56px] px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-black/[0.02] dark:hover:bg-white/[0.03] active:scale-[0.98] transition-all duration-150"
                 >
                   <span className="font-display text-base sm:text-lg font-semibold leading-snug">
                     {faq.question}

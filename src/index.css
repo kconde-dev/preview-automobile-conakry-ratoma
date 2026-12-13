@@ -26,12 +26,18 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--metal-primary) 85%, #ffffff);
+  outline-offset: 2px;
 }
 
 .font-display {
@@ -401,27 +407,29 @@ body {
   }
 }
 
-.btn-sheen {
-  position: relative;
-  overflow: hidden;
-}
+@layer components {
+  .btn-sheen {
+    position: relative;
+    overflow: hidden;
+  }
 
-.btn-sheen::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 46%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(203, 213, 225, 0.28) 28%,
-    rgba(255, 255, 255, 0.48) 50%,
-    rgba(212, 175, 55, 0.28) 72%,
-    transparent 100%
-  );
-  transform: translateX(-150%) skewX(-18deg);
-  animation: btnSheenPass 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  pointer-events: none;
+  .btn-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 46%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(203, 213, 225, 0.28) 28%,
+      rgba(255, 255, 255, 0.48) 50%,
+      rgba(212, 175, 55, 0.28) 72%,
+      transparent 100%
+    );
+    transform: translateX(-150%) skewX(-18deg);
+    animation: btnSheenPass 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    pointer-events: none;
+  }
 }
 
 @keyframes subtleFadeScale {

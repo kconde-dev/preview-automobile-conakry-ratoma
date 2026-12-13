@@ -4,12 +4,12 @@
   "themeStyle": "bold-industrial",
   "heroVariant": "split-card",
   "headerVariant": "clean-bar",
-  "sectionOrder": "services-first",
-  "cardVariant": "accent-framed",
-  "accentStyle": "silver-modern",
+  "sectionOrder": "offers-first",
+  "cardVariant": "editorial-bordered",
+  "accentStyle": "balanced-metallic",
   "palette": {
-    "primary": "#18181B",
-    "secondary": "#27272A",
+    "primary": "#141820",
+    "secondary": "#222A36",
     "accent": "#DC2626",
     "surfaceMode": "dark"
   },
@@ -17,12 +17,12 @@
     "themeStyle": "bold-industrial",
     "heroVariant": "split-card",
     "headerVariant": "clean-bar",
-    "sectionOrder": "services-first",
-    "cardVariant": "accent-framed",
-    "accentStyle": "silver-modern",
+    "sectionOrder": "offers-first",
+    "cardVariant": "editorial-bordered",
+    "accentStyle": "balanced-metallic",
     "palette": {
-      "primary": "#18181B",
-      "secondary": "#27272A",
+      "primary": "#141820",
+      "secondary": "#222A36",
       "accent": "#DC2626",
       "surfaceMode": "dark"
     }
@@ -31,121 +31,127 @@
   "brand": {
     "name": "Automobile Conakry",
     "shortName": "Automobile Conakry",
-    "tagline": "Concessionnaire Ratoma — 4x4, SUV et véhicules premium 2016–2024",
-    "description": "Concessionnaire automobile et location de véhicules à Ratoma, Conakry : vente neuf et occasion, 4x4 et SUV haut de gamme (Toyota, Range Rover, BMW, Mercedes-Benz), assurance et entretien.",
-    "badgeText": "Concessionnaire Ratoma · 4x4 & SUV",
+    "tagline": "Showroom 4x4 & SUV Premium à Ratoma, Conakry",
+    "description": "Concessionnaire automobile à Ratoma spécialisé dans la vente neuf et occasion, la location de véhicules et l’entretien de 4x4 & SUV haut de gamme : Toyota Tundra, Range Rover, Land Cruiser Prado, BMW et Mercedes-Benz (2016–2024).",
+    "badgeText": "Showroom Ratoma · 4x4 & SUV 2016–2024",
     "establishedYear": "2016"
   },
   "contact": {
     "whatsapp": "+224622109826",
-    "phoneDisplay": "+224 626 23 30 78",
+    "phoneDisplay": "+224 622 10 98 26",
+    "secondaryPhoneDisplay": "+224 626 23 30 78",
     "email": "contact@automobileconakry.gn",
     "neighborhood": "Ratoma",
     "city": "Conakry",
-    "address": "Ratoma, Conakry, Guinée",
+    "address": "Axe Kipé – Ratoma Centre, Commune de Ratoma, Conakry, Guinée",
     "hours": "Lun – Sam · 08h00 – 18h30",
     "googleMapsUrl": "https://maps.google.com/?q=Ratoma+Conakry+Guinea",
     "contactEndpoint": ""
   },
   "images": {
-    "heroUrl": "/src/assets/images/conakry_industrial_auto_1796594417711.jpg",
-    "secondaryUrl": "/src/assets/images/conakry_port_logistics_1796594416976.jpg",
+    "heroUrl": "/src/assets/images/tundra_showroom_conakry_1797185879898.jpg",
+    "secondaryUrl": "/src/assets/images/showroom_handover_guinea_1797185881906.jpg",
     "gallery": [
       {
-        "url": "/src/assets/images/conakry_industrial_auto_1796594417711.jpg",
-        "caption": "Parc 4x4, SUV et berlines premium 2016–2024 disponibles à Ratoma",
-        "tag": "Showroom Ratoma"
+        "url": "/src/assets/images/tundra_showroom_conakry_1797185879898.jpg",
+        "caption": "Toyota Tundra CrewMax 4x4 (2020–2024) & Range Rover sur le parc d’Automobile Conakry à Ratoma",
+        "tag": "Toyota Tundra & Range Rover"
       },
       {
-        "url": "/src/assets/images/conakry_port_logistics_1796594416976.jpg",
-        "caption": "Importation, préparation et mise à disposition pour entreprises et particuliers",
-        "tag": "4x4 & SUV"
+        "url": "/src/assets/images/range_rover_ratoma_1797185880470.jpg",
+        "caption": "Range Rover Autobiography / Vogue — Accueil conseiller et essai routier sur rendez-vous à Ratoma",
+        "tag": "Range Rover · Ratoma"
       },
       {
-        "url": "/src/assets/images/conakry_office_campus_1796594418239.jpg",
-        "caption": "Accompagnement complet : devis, test-drive sur rendez-vous, assurance et entretien",
-        "tag": "Service Client"
+        "url": "/src/assets/images/toyota_prado_conakry_1797185880661.jpg",
+        "caption": "Toyota Land Cruiser Prado TXL 7 places — Inspection technique et carte grise vérifiée",
+        "tag": "Land Cruiser Prado"
+      },
+      {
+        "url": "/src/assets/images/showroom_handover_guinea_1797185881906.jpg",
+        "caption": "Remise des clés accompagnée à Ratoma — Mercedes-Benz GLE, BMW X5 et suivi assurance",
+        "tag": "Remise des Clés"
       }
     ]
   },
   "stats": [
     {
       "value": "2016–2024",
-      "label": "Millésimes 4x4 & SUV premium"
+      "label": "Millésimes 4x4 & SUV inspectés"
     },
     {
       "value": "Ratoma",
-      "label": "Showroom & RDV test-drive"
+      "label": "Showroom & essai sur rendez-vous"
     }
   ],
   "highlights": [
-    "Vente automobile neuf et occasion inspectée",
-    "4x4 & SUV haut de gamme : Toyota, Range Rover, BMW, Mercedes-Benz",
-    "Location de véhicules courte et longue durée à Conakry",
-    "Assurance, suivi administratif et entretien complet"
+    "Vente neuf & occasion inspectée : Toyota Tundra, Range Rover, Prado, BMW & Mercedes-Benz",
+    "Essai routier (test-drive) sur rendez-vous directement au showroom de Ratoma",
+    "Location de 4x4 et SUV haut de gamme pour dirigeants, missions et événements",
+    "Accompagnement complet : carte grise, dédouanement, assurance et entretien suivi"
   ],
   "services": [
     {
       "title": "Vente automobile neuf et occasion",
-      "description": "Sélection rigoureuse de berlines, 4x4 et SUV millésimes 2016–2024 prêts à immatriculer à Conakry.",
+      "description": "Sélection rigoureuse de pick-up 4x4, SUV et berlines premium 2016–2024 avec contrôle mécanique complet et dossier transparent.",
       "tag": "Vente",
       "priceOrNote": "Devis & test-drive sur RDV",
-      "imageUrl": "/src/assets/images/conakry_industrial_auto_1796594417711.jpg"
+      "imageUrl": "/src/assets/images/tundra_showroom_conakry_1797185879898.jpg"
     },
     {
-      "title": "Location de véhicules",
-      "description": "Mise à disposition de véhicules fiables et climatisés pour déplacements urbains à Conakry et missions intérieures.",
+      "title": "Location de véhicules 4x4 & SUV",
+      "description": "Mise à disposition courte ou longue durée à Conakry et en régions : véhicules climatisés, assurés et entretenus pour vos déplacements.",
       "tag": "Location",
-      "priceOrNote": "Tarifs jour, semaine ou mois",
-      "imageUrl": "/src/assets/images/conakry_port_logistics_1796594416976.jpg"
+      "priceOrNote": "Jour, semaine ou contrat mensuel",
+      "imageUrl": "/src/assets/images/range_rover_ratoma_1797185880470.jpg"
     },
     {
       "title": "4x4 & SUV haut de gamme",
-      "description": "Gamme premium Toyota, Range Rover, BMW et Mercedes-Benz contrôlée avant livraison.",
-      "tag": "Premium",
-      "priceOrNote": "2016 – 2024 en stock",
-      "imageUrl": "/src/assets/images/conakry_industrial_auto_1796594417711.jpg"
+      "description": "Toyota Tundra, Land Cruiser Prado, Range Rover, BMW X5 et Mercedes-Benz GLE préparés pour les routes urbaines et intérieures.",
+      "tag": "4x4 & SUV",
+      "priceOrNote": "Disponibilité Ratoma",
+      "imageUrl": "/src/assets/images/toyota_prado_conakry_1797185880661.jpg"
     },
     {
       "title": "Toyota, Range Rover, BMW, Mercedes-Benz",
-      "description": "Accompagnement sur mesure pour choisir le modèle adapté à vos trajets entre Ratoma, Kaloum et l’intérieur du pays.",
+      "description": "Conseil personnalisé sur place pour comparer motorisations, finitions et options selon votre budget et votre usage quotidien.",
       "tag": "Marques",
-      "priceOrNote": "Essai sur rendez-vous",
-      "imageUrl": "/src/assets/images/conakry_office_campus_1796594418239.jpg"
+      "priceOrNote": "Conseil showroom dédié",
+      "imageUrl": "/src/assets/images/showroom_handover_guinea_1797185881906.jpg"
     },
     {
       "title": "Assurance et entretien",
-      "description": "Solutions d’assurance automobile et suivi d’entretien régulier pour préserver la fiabilité de votre véhicule.",
+      "description": "Contrôle moteur, suspension, climatisation, diagnostic électronique et couverture d’assurance adaptée pour préserver la valeur de votre véhicule.",
       "tag": "Entretien",
-      "priceOrNote": "Suivi complet",
-      "imageUrl": "/src/assets/images/conakry_industrial_auto_1796594417711.jpg"
+      "priceOrNote": "Suivi après-vente",
+      "imageUrl": "/src/assets/images/atelier_entretien_conakry_1797185881594.jpg"
     }
   ],
   "testimonialsSection": {
     "kicker": "Avis Clients",
     "title": "La confiance des conducteurs à Ratoma et Conakry",
-    "subtitle": "Retours vérifiés sur nos ventes de SUV, locations et rendez-vous d’essai.",
+    "subtitle": "Retours vérifiés sur nos ventes de 4x4, essais sur rendez-vous et contrats de location.",
     "showRatingSummary": true,
     "items": [
       {
         "client": "Mamadou Saliou Diallo",
         "note": 5,
-        "commentaire": "Accueil sérieux à Ratoma pour l’essai d’un Toyota Land Cruiser. Véhicule conforme et remise des clés rapide.",
-        "roleOrContext": "Achat SUV",
+        "commentaire": "Essai d’un Toyota Tundra à Ratoma le matin même de mon appel. Dossier clair, véhicule propre et remise des clés sans perte de temps.",
+        "roleOrContext": "Achat Toyota Tundra 4x4 · T1 2026",
         "neighborhood": "Ratoma"
       },
       {
         "client": "Aïssatou Bah",
         "note": 5,
-        "commentaire": "Location d’un 4x4 pour nos déplacements professionnels à Conakry. Véhicule impeccable et suivi assurance clair.",
-        "roleOrContext": "Location Pro",
+        "commentaire": "Nous avons opté pour un Range Rover avec contrat d’entretien et assurance. Équipe réactive sur WhatsApp et accompagnement professionnel.",
+        "roleOrContext": "Acquisition Range Rover · 2025",
         "neighborhood": "Kipé, Ratoma"
       },
       {
         "client": "Ibrahima Kalil Camara",
         "note": 5,
-        "commentaire": "Très bonne transparence sur l’historique du véhicule et l’entretien avant livraison.",
-        "roleOrContext": "Client Mercedes-Benz",
+        "commentaire": "Location de Land Cruiser Prado impeccable pour nos déplacements entre Conakry et Kindia. Véhicule récent et climatisation parfaite.",
+        "roleOrContext": "Location 4x4 Entreprise · 2026",
         "neighborhood": "Dixinn"
       }
     ]
@@ -153,98 +159,233 @@
   "testimonials": [
     {
       "name": "Mamadou Saliou Diallo",
-      "roleOrContext": "Achat SUV",
+      "roleOrContext": "Achat Toyota Tundra 4x4 · T1 2026",
       "neighborhood": "Ratoma",
       "rating": 5,
-      "quote": "Accueil sérieux à Ratoma pour l’essai d’un Toyota Land Cruiser. Véhicule conforme et remise des clés rapide."
+      "quote": "Essai d’un Toyota Tundra à Ratoma le matin même de mon appel. Dossier clair, véhicule propre et remise des clés sans perte de temps."
     },
     {
       "name": "Aïssatou Bah",
-      "roleOrContext": "Location Pro",
+      "roleOrContext": "Acquisition Range Rover · 2025",
       "neighborhood": "Kipé, Ratoma",
       "rating": 5,
-      "quote": "Location d’un 4x4 pour nos déplacements professionnels à Conakry. Véhicule impeccable et suivi assurance clair."
+      "quote": "Nous avons opté pour un Range Rover avec contrat d’entretien et assurance. Équipe réactive sur WhatsApp et accompagnement professionnel."
     },
     {
       "name": "Ibrahima Kalil Camara",
-      "roleOrContext": "Client Mercedes-Benz",
+      "roleOrContext": "Location 4x4 Entreprise · 2026",
       "neighborhood": "Dixinn",
       "rating": 5,
-      "quote": "Très bonne transparence sur l’historique du véhicule et l’entretien avant livraison."
+      "quote": "Location de Land Cruiser Prado impeccable pour nos déplacements entre Conakry et Kindia. Véhicule récent et climatisation parfaite."
     }
   ],
   "faqs": [
     {
-      "question": "Comment demander un devis ou réserver un rendez-vous test-drive à Ratoma ?",
-      "answer": "Contactez-nous directement sur WhatsApp au +224 622 10 98 26 ou par téléphone au +224 626 23 30 78 pour fixer un créneau d’essai à Ratoma."
+      "question": "Comment demander un devis ou réserver un test-drive à Ratoma ?",
+      "answer": "Touchez le bouton WhatsApp d’un véhicule ou contactez-nous directement au +224 622 10 98 26. Nous confirmons la disponibilité et votre créneau d’essai à Ratoma sous 15 minutes pendant nos horaires d’ouverture."
     },
     {
-      "question": "Quelles marques et années de véhicules proposez-vous ?",
-      "answer": "Nous proposons principalement des 4x4, SUV et véhicules premium Toyota, Range Rover, BMW et Mercedes-Benz des millésimes 2016 à 2024, neufs ou d’occasion."
+      "question": "Quelles marques et années de 4x4 et SUV proposez-vous ?",
+      "answer": "Notre parc réunit des modèles Toyota (Tundra, Land Cruiser Prado, Hilux), Range Rover, BMW et Mercedes-Benz des millésimes 2016 à 2024, en vente neuf/occasion ou en location."
     },
     {
-      "question": "Proposez-vous l’assurance et l’entretien avec vos véhicules ?",
-      "answer": "Oui, nous accompagnons nos clients pour la mise en place de l’assurance et le suivi d’entretien régulier."
+      "question": "L’assurance et l’entretien sont-ils accompagnés lors de l’achat ou de la location ?",
+      "answer": "Oui. Notre équipe vous accompagne sur les formalités de carte grise, de dédouanement, d’assurance et sur le suivi d’entretien régulier."
     }
   ],
   "sectorExtra": {
     "mode": "catalog-inquiry",
-    "sectionTitle": "Demandez votre devis ou RDV test-drive",
-    "sectionSubtitle": "Choisissez un véhicule ou un service (vente, location, assurance & entretien) et recevez une réponse rapide sur WhatsApp.",
-    "ctaLabel": "Demander un devis / RDV",
+    "sectionTitle": "Modèles phares disponibles à Ratoma",
+    "sectionSubtitle": "Parcourez nos 4x4 et SUV sélectionnés, comparez les fiches techniques et lancez une demande WhatsApp pré-remplie avec le modèle exact.",
+    "ctaLabel": "Demander ce modèle sur WhatsApp",
     "quickOptionsLabel": "Catégorie",
     "quickOptions": [
       "Tous",
-      "Vente 4x4 & SUV",
-      "Location",
-      "Assurance & Entretien"
+      "Pick-up & 4x4",
+      "SUV Prestige",
+      "Location & Services"
     ],
     "items": [
       {
-        "id": "ac-1",
-        "title": "Toyota Land Cruiser / Prado (2016–2024)",
-        "category": "Vente 4x4 & SUV",
-        "meta": "Neuf & occasion · Contrôlé à Ratoma",
-        "detail": "4x4 robuste et confortable, disponible à la vente avec essai sur rendez-vous à Ratoma.",
-        "priceOrDelay": "Devis sur demande"
+        "id": "ac-tundra",
+        "title": "Toyota Tundra CrewMax 4x4",
+        "category": "Pick-up & 4x4",
+        "meta": "2020–2024 · CrewMax TRD / Limited · Essence",
+        "detail": "Pick-up grand format à transmission intégrale, habitacle spacieux et châssis renforcé pour Conakry et l’intérieur du pays.",
+        "priceOrDelay": "Devis & essai sur RDV",
+        "purchasePriceOrNote": "Vente : Devis & essai sur RDV",
+        "rentalPriceOrNote": "Location Pro : Sur contrat",
+        "priceTier": "vente",
+        "availability": "Disponible à Ratoma",
+        "brandTag": "Toyota",
+        "yearRange": "2020–2024",
+        "trim": "CrewMax 4x4 · V8 / i-FORCE",
+        "fuelType": "Essence",
+        "transmission": "Boîte automatique",
+        "mileage": "0 – 48 000 km",
+        "engine": "V8 5.7L / V6 i-FORCE Twin-Turbo",
+        "seats": "5 places Double Cabine",
+        "paperworkNote": "Carte grise & dédouanement vérifiés",
+        "isNewArrival": true,
+        "imageUrl": "/src/assets/images/tundra_showroom_conakry_1797185879898.jpg",
+        "galleryUrls": [
+          "/src/assets/images/tundra_showroom_conakry_1797185879898.jpg",
+          "/src/assets/images/atelier_entretien_conakry_1797185881594.jpg",
+          "/src/assets/images/showroom_handover_guinea_1797185881906.jpg"
+        ],
+        "specs": [
+          "Transmission 4x4 · Boîte automatique",
+          "Double cabine 5 places · Clim bi-zone",
+          "Essence · Neuf & occasion inspectée",
+          "Test-drive sur rendez-vous à Ratoma"
+        ]
       },
       {
-        "id": "ac-2",
-        "title": "Range Rover, BMW & Mercedes-Benz SUV",
-        "category": "Vente 4x4 & SUV",
-        "meta": "Gamme premium 2016–2024",
-        "detail": "Véhicules haut de gamme préparés, test-drive sur rendez-vous et accompagnement immatriculation.",
-        "priceOrDelay": "Sur rendez-vous"
+        "id": "ac-range-rover",
+        "title": "Range Rover Autobiography / Vogue",
+        "category": "SUV Prestige",
+        "meta": "2018–2024 · Finition Luxe · Essence / Diesel",
+        "detail": "SUV de représentation alliant confort exécutif, suspension adaptative et présence sur route pour dirigeants et particuliers exigeants.",
+        "priceOrDelay": "Vente & Location VIP",
+        "purchasePriceOrNote": "Vente : Sur devis personnalisé",
+        "rentalPriceOrNote": "Location VIP : Jour / Semaine",
+        "priceTier": "vente",
+        "availability": "Sur rendez-vous",
+        "brandTag": "Range Rover",
+        "yearRange": "2018–2024",
+        "trim": "Autobiography / Vogue LWB",
+        "fuelType": "Essence / Diesel",
+        "transmission": "Boîte auto 8 rapports",
+        "mileage": "12 000 – 58 000 km",
+        "engine": "3.0L / 4.4L / V8 Supercharged",
+        "seats": "5 places Cuir Windsor",
+        "paperworkNote": "Carte grise & dédouanement vérifiés",
+        "isNewArrival": true,
+        "imageUrl": "/src/assets/images/range_rover_ratoma_1797185880470.jpg",
+        "galleryUrls": [
+          "/src/assets/images/range_rover_ratoma_1797185880470.jpg",
+          "/src/assets/images/tundra_showroom_conakry_1797185879898.jpg",
+          "/src/assets/images/showroom_handover_guinea_1797185881906.jpg"
+        ],
+        "specs": [
+          "Intérieur cuir & toit panoramique",
+          "Suspension pneumatique tout-terrain",
+          "Historique vérifié · Dossier complet",
+          "Option assurance & suivi entretien"
+        ]
       },
       {
-        "id": "ac-3",
-        "title": "Location de véhicules 4x4 & SUV",
-        "category": "Location",
-        "meta": "Courte ou longue durée · Conakry",
-        "detail": "Formules souples pour particuliers, entreprises et missions avec véhicule assuré.",
-        "priceOrDelay": "Devis rapide"
+        "id": "ac-prado",
+        "title": "Toyota Land Cruiser Prado TXL",
+        "category": "Pick-up & 4x4",
+        "meta": "2017–2024 · 7 Places · Diesel / Essence",
+        "detail": "La référence fiabilité en Guinée pour concilier trajets quotidiens à Conakry et longues missions sur pistes intérieures.",
+        "priceOrDelay": "Vente & Location",
+        "purchasePriceOrNote": "Vente : Devis showroom Ratoma",
+        "rentalPriceOrNote": "Location : Jour / Semaine / Mois",
+        "priceTier": "location",
+        "availability": "En stock showroom",
+        "brandTag": "Toyota",
+        "yearRange": "2017–2024",
+        "trim": "TXL 4x4 Permanent",
+        "fuelType": "Diesel / Essence",
+        "transmission": "Boîte automatique",
+        "mileage": "18 000 – 65 000 km",
+        "engine": "2.8L D-4D / 4.0L V6",
+        "seats": "7 places Clim multi-zone",
+        "paperworkNote": "Carte grise & dédouanement vérifiés",
+        "imageUrl": "/src/assets/images/toyota_prado_conakry_1797185880661.jpg",
+        "galleryUrls": [
+          "/src/assets/images/toyota_prado_conakry_1797185880661.jpg",
+          "/src/assets/images/atelier_entretien_conakry_1797185881594.jpg",
+          "/src/assets/images/range_rover_ratoma_1797185880470.jpg"
+        ],
+        "specs": [
+          "7 places · Climatisation multi-zone",
+          "Moteur Diesel / Essence éprouvé",
+          "Disponible à l’achat ou à la location",
+          "Contrôle atelier avant livraison"
+        ]
       },
       {
-        "id": "ac-4",
-        "title": "Pack Assurance & Entretien Automobile",
-        "category": "Assurance & Entretien",
-        "meta": "Couverture & révision complète",
-        "detail": "Prise en charge de votre contrat d’assurance et planification des entretiens périodiques.",
-        "priceOrDelay": "Sur devis"
+        "id": "ac-mercedes-bmw",
+        "title": "Mercedes-Benz GLE & BMW X5 SUV",
+        "category": "SUV Prestige",
+        "meta": "2016–2024 · Pack Confort · Essence / Diesel",
+        "detail": "SUV européens premium sélectionnés avec soin, livrés avec inspection technique complète et solutions d’assurance sur mesure.",
+        "priceOrDelay": "Devis & essai sur RDV",
+        "purchasePriceOrNote": "Vente : Devis & essai sur RDV",
+        "rentalPriceOrNote": "Location Événement : Sur demande",
+        "priceTier": "vente",
+        "availability": "Showroom Ratoma",
+        "brandTag": "BMW & Mercedes",
+        "yearRange": "2016–2024",
+        "trim": "AMG Line / xDrive M Sport",
+        "fuelType": "Essence / Diesel",
+        "transmission": "Boîte automatique séquentielle",
+        "mileage": "22 000 – 72 000 km",
+        "engine": "3.0L 6 cylindres / Biturbo",
+        "seats": "5 places Sellerie cuir",
+        "paperworkNote": "Carte grise & dédouanement vérifiés",
+        "imageUrl": "/src/assets/images/showroom_handover_guinea_1797185881906.jpg",
+        "galleryUrls": [
+          "/src/assets/images/showroom_handover_guinea_1797185881906.jpg",
+          "/src/assets/images/range_rover_ratoma_1797185880470.jpg",
+          "/src/assets/images/tundra_showroom_conakry_1797185879898.jpg"
+        ],
+        "specs": [
+          "Intérieur cuir · Caméra 360°",
+          "Entretien & pièces suivis en atelier",
+          "Achat comptant ou accompagnement",
+          "Remise des clés à Ratoma"
+        ]
+      },
+      {
+        "id": "ac-location-entretien",
+        "title": "Location 4x4 & Pack Assurance / Entretien",
+        "category": "Location & Services",
+        "meta": "Conakry & Régions · Court / Long Terme",
+        "detail": "Formules de location pour entreprises et particuliers, plus couverture d’assurance et maintenance préventive pour votre véhicule.",
+        "priceOrDelay": "Tarif selon durée",
+        "purchasePriceOrNote": "Entretien & Assurance : Sur devis",
+        "rentalPriceOrNote": "Location : Jour / Semaine / Mois",
+        "priceTier": "devis",
+        "availability": "Réponse sous 15 min",
+        "brandTag": "Multi-marques",
+        "yearRange": "2016–2024",
+        "trim": "Avec ou sans chauffeur",
+        "fuelType": "Diesel / Essence",
+        "transmission": "Boîte automatique",
+        "mileage": "Flotte récente suivie",
+        "engine": "Diagnostic électronique complet",
+        "seats": "5 à 7 places assurées",
+        "paperworkNote": "Assurance tous risques & dossier pro",
+        "imageUrl": "/src/assets/images/atelier_entretien_conakry_1797185881594.jpg",
+        "galleryUrls": [
+          "/src/assets/images/atelier_entretien_conakry_1797185881594.jpg",
+          "/src/assets/images/toyota_prado_conakry_1797185880661.jpg",
+          "/src/assets/images/tundra_showroom_conakry_1797185879898.jpg"
+        ],
+        "specs": [
+          "Flotte 4x4 & SUV climatisée et assurée",
+          "Diagnostic & révision atelier complète",
+          "Contrat mensuel société ou particulier",
+          "Assistance rapide sur Conakry"
+        ]
       }
     ]
   },
   "navigation": [
     {
+      "label": "Véhicules",
+      "href": "#offres"
+    },
+    {
       "label": "Services",
       "href": "#services"
     },
     {
-      "label": "Catalogue",
-      "href": "#offres"
-    },
-    {
-      "label": "Galerie",
+      "label": "Showroom",
       "href": "#galerie"
     },
     {

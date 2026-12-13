@@ -94,6 +94,7 @@ export interface BrandConfig {
 export interface ContactConfig {
   whatsapp: string;
   phoneDisplay: string;
+  secondaryPhoneDisplay?: string;
   email: string;
   neighborhood: string;
   city: string;
@@ -172,6 +173,22 @@ export interface SectorExtraItem {
   detail: string;
   priceOrDelay: string;
   availability?: string;
+  imageUrl?: string;
+  galleryUrls?: string[];
+  specs?: string[];
+  yearRange?: string;
+  trim?: string;
+  brandTag?: string;
+  fuelType?: string;
+  transmission?: string;
+  mileage?: string;
+  engine?: string;
+  seats?: string;
+  priceTier?: 'vente' | 'location' | 'devis';
+  purchasePriceOrNote?: string;
+  rentalPriceOrNote?: string;
+  paperworkNote?: string;
+  isNewArrival?: boolean;
 }
 
 export interface SectorExtraConfig {

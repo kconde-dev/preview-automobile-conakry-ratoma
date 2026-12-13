@@ -54,6 +54,18 @@ export function buildSectorInquiryUrl(
   return buildWhatsAppUrl(whatsapp, message);
 }
 
+export function getConakryGreeting(now: Date = new Date(), lang: LanguageCode = 'fr'): string {
+  const hour = now.getUTCHours();
+  if (lang === 'en') {
+    return hour >= 18 || hour < 5 ? 'Good evening' : 'Hello';
+  }
+  return hour >= 18 || hour < 5 ? 'Bonsoir' : 'Bonjour';
+}
+
+export function buildShareWhatsAppUrl(text: string): string {
+  return `https://wa.me/?text=${encodeURIComponent(text.trim())}`;
+}
+
 export interface QuickRequestParams {
   whatsapp: string;
   brandName: string;
@@ -62,6 +74,10 @@ export interface QuickRequestParams {
   note?: string;
   selectedItem?: string;
   neighborhood?: string;
+  timeSlot?: string;
+  purchaseMode?: string;
+  buyerCommune?: string;
+  greeting?: string;
   lang?: LanguageCode;
 }
 
@@ -73,27 +89,41 @@ export function buildQuickRequestMessage(params: Omit<QuickRequestParams, 'whats
     note = '',
     selectedItem = '',
     neighborhood = '',
+    timeSlot = '',
+    purchaseMode = '',
+    buyerCommune = '',
+    greeting,
     lang = 'fr',
   } = params;
   const cleanName = visitorName.trim();
   const cleanNote = note.trim();
   const cleanItem = selectedItem.trim();
   const cleanNeighborhood = neighborhood.trim();
+  const cleanSlot = timeSlot.trim();
+  const cleanMode = purchaseMode.trim();
+  const cleanCommune = buyerCommune.trim();
+  const hello = greeting?.trim() || (lang === 'en' ? 'Hello' : 'Bonjour');
 
   if (lang === 'en') {
     const parts = [
-      `Hello ${brandName}${cleanNeighborhood ? ` (${cleanNeighborhood})` : ''},`,
+      `${hello} ${brandName}${cleanNeighborhood ? ` (${cleanNeighborhood})` : ''},`,
       cleanName ? `my name is ${cleanName}.` : '',
       `Request: ${needType}${cleanItem ? ` — ${cleanItem}` : ''}.`,
+      cleanMode ? `Mode: ${cleanMode}.` : '',
+      cleanSlot ? `Preferred slot: ${cleanSlot}.` : '',
+      cleanCommune ? `Pickup / area: ${cleanCommune}.` : '',
       cleanNote ? `Details: ${cleanNote}` : '',
     ].filter(Boolean);
     return parts.join(' ');
   }
 
   const parts = [
-    `Bonjour ${brandName}${cleanNeighborhood ? ` (${cleanNeighborhood})` : ''},`,
+    `${hello} ${brandName}${cleanNeighborhood ? ` (${cleanNeighborhood})` : ''},`,
     cleanName ? `je suis ${cleanName}.` : '',
     `Objet : ${needType}${cleanItem ? ` (${cleanItem})` : ''}.`,
+    cleanMode ? `Modalité : ${cleanMode}.` : '',
+    cleanSlot ? `Créneau souhaité : ${cleanSlot}.` : '',
+    cleanCommune ? `Commune / Zone : ${cleanCommune}.` : '',
     cleanNote ? `Précision : ${cleanNote}` : '',
   ].filter(Boolean);
   return parts.join(' ');

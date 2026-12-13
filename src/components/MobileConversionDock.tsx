@@ -2,7 +2,12 @@ import { useState } from 'react';
 import { Check, MessageCircle, Phone, UserPlus } from 'lucide-react';
 import type { ResolvedClientConfig } from '../types/client';
 import { usePrefersReducedMotion } from '../hooks/useRevealOnScroll';
-import { buildPhoneHref, buildQuickRequestUrl, buildWhatsAppUrl } from '../utils/whatsapp';
+import {
+  buildPhoneHref,
+  buildQuickRequestUrl,
+  buildWhatsAppUrl,
+  getConakryGreeting,
+} from '../utils/whatsapp';
 import { downloadVCard } from '../utils/vcard';
 
 interface MobileConversionDockProps {
@@ -12,8 +17,9 @@ interface MobileConversionDockProps {
 
 export function MobileConversionDock({ config, selectedServices = [] }: MobileConversionDockProps) {
   const [saved, setSaved] = useState(false);
-  const { brand, contact, language } = config;
+  const { brand, contact, language, palette } = config;
   const isEn = language === 'en';
+  const isDark = palette.surfaceMode === 'dark';
   const hasQueuedServices = selectedServices.length > 0;
   const reducedMotion = usePrefersReducedMotion();
 
@@ -26,6 +32,7 @@ export function MobileConversionDock({ config, selectedServices = [] }: MobileCo
           : `Devis Express (${selectedServices.length})`,
         selectedItem: selectedServices.join(' + '),
         neighborhood: contact.neighborhood,
+        greeting: getConakryGreeting(new Date(), language),
         lang: language,
       })
     : buildWhatsAppUrl(
@@ -45,27 +52,19 @@ export function MobileConversionDock({ config, selectedServices = [] }: MobileCo
 
   return (
     <>
-      {/* Frosted-glass floating bottom dock (< md) with safe-area & Call / WhatsApp / Save Contact */}
+      {/* Mobile & Tablet ONLY sticky bottom dock (< lg): Appeler | WhatsApp | Contact .vcf */}
       <div
-        className="md:hidden fixed bottom-3 inset-x-3 z-40 pb-[env(safe-area-inset-bottom)]"
+        className="lg:hidden fixed bottom-3 inset-x-3 z-40 pb-[env(safe-area-inset-bottom)]"
         role="region"
         aria-label={isEn ? 'Mobile quick actions' : 'Barre d’action rapide'}
       >
-        <div className="relative overflow-hidden max-w-lg mx-auto grid grid-cols-[1fr_1.25fr_1fr] gap-1.5 p-1.5 rounded-2xl border border-[#CBD5E1]/65 dark:border-white/20 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-xl shadow-2xl ring-1 ring-[rgb(var(--metal-rgb)/0.25)]">
+        <div className="relative overflow-hidden max-w-lg mx-auto grid grid-cols-[1fr_1.25fr_1fr] gap-1.5 p-1.5 rounded-2xl border border-[#CBD5E1]/65 dark:border-white/20 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl shadow-2xl ring-1 ring-[rgb(var(--metal-rgb)/0.25)]">
           <div className="pointer-events-none absolute inset-x-3 top-0 h-[1px] luxe-hairline opacity-75" aria-hidden="true" />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 w-3 h-3 border-t border-l border-[#D4AF37]/50 rounded-tl-[inherit]"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 right-0 w-3 h-3 border-t border-r border-[#CBD5E1]/50 rounded-tr-[inherit]"
-          />
 
           <a
             href={buildPhoneHref(contact.phoneDisplay)}
             aria-label={isEn ? `Call ${brand.shortName}` : `Appeler ${brand.shortName}`}
-            className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-xl border border-[#CBD5E1]/50 dark:border-white/15 bg-white/85 dark:bg-zinc-900/85 text-zinc-950 dark:text-zinc-50 text-xs font-semibold whitespace-nowrap min-w-0 transition-all duration-150 ${activeScaleClass}`}
+            className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-xl border border-[#CBD5E1]/50 dark:border-white/20 bg-white dark:bg-zinc-900 text-zinc-950 dark:text-zinc-50 text-xs font-semibold whitespace-nowrap min-w-0 transition-all duration-150 ${activeScaleClass}`}
           >
             <Phone className="w-3.5 h-3.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
             <span className="truncate">{isEn ? 'Call' : 'Appeler'}</span>
@@ -79,23 +78,23 @@ export function MobileConversionDock({ config, selectedServices = [] }: MobileCo
               hasQueuedServices
                 ? isEn
                   ? `WhatsApp ${brand.shortName} (${selectedServices.length} selected)`
-                  : `Envoyer ${selectedServices.length} service(s) sur WhatsApp à ${brand.shortName}`
+                  : `Envoyer ${selectedServices.length} prestation(s) sur WhatsApp à ${brand.shortName}`
                 : isEn
                   ? `WhatsApp ${brand.shortName}`
                   : `Écrire sur WhatsApp à ${brand.shortName}`
             }
             className={`btn-sheen relative inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2.5 rounded-xl border text-xs font-semibold whitespace-nowrap min-w-0 shadow-sm transition-all duration-150 ${
-              hasQueuedServices ? 'border-[#D4AF37] ring-1 ring-[#D4AF37]/45' : 'border-[#D4AF37]/45'
+              hasQueuedServices ? 'border-[#D4AF37] ring-1 ring-[#D4AF37]/45' : 'border-white/20'
             } ${activeScaleClass}`}
             style={{
-              backgroundColor: 'var(--brand-primary)',
-              color: 'var(--brand-on-primary)',
+              backgroundColor: isDark ? 'var(--brand-accent)' : 'var(--brand-primary)',
+              color: isDark ? 'var(--brand-on-accent)' : 'var(--brand-on-primary)',
             }}
           >
-            <MessageCircle className="w-3.5 h-3.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+            <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>WhatsApp</span>
             {hasQueuedServices && (
-              <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#D4AF37] text-zinc-950 text-[10px] font-bold tabular-nums shadow-xs shrink-0">
+              <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-zinc-950 text-white text-[10px] font-bold tabular-nums shadow-xs shrink-0">
                 {selectedServices.length}
               </span>
             )}
@@ -126,7 +125,7 @@ export function MobileConversionDock({ config, selectedServices = [] }: MobileCo
         </div>
       </div>
 
-      {/* Desktop-only floating WhatsApp CTA (md+) */}
+      {/* Desktop ONLY floating WhatsApp pill (>= lg) — never double-stacks with mobile dock */}
       <a
         href={waHref}
         target="_blank"
@@ -134,7 +133,7 @@ export function MobileConversionDock({ config, selectedServices = [] }: MobileCo
         aria-label={
           isEn ? `WhatsApp ${brand.shortName}` : `Écrire sur WhatsApp à ${brand.shortName}`
         }
-        className="hidden md:inline-flex btn-sheen fixed bottom-6 right-6 z-40 items-center justify-center gap-2 min-h-[48px] px-5 rounded-full border border-[#D4AF37]/45 bg-[#16A34A] text-white shadow-lg hover:bg-[#15803D] hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-150 text-sm font-semibold"
+        className="hidden lg:inline-flex btn-sheen fixed bottom-6 right-6 z-40 w-auto whitespace-nowrap items-center justify-center gap-2 min-h-[48px] px-5 rounded-full border border-[#D4AF37]/45 bg-[#16A34A] text-white shadow-lg hover:bg-[#15803D] hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-150 text-sm font-semibold"
       >
         <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
         <span>WhatsApp</span>

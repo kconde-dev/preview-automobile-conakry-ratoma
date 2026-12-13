@@ -8,6 +8,7 @@ import {
   Mail,
   MapPin,
   MessageCircle,
+  Navigation,
   Phone,
   RotateCcw,
   Send,
@@ -50,9 +51,10 @@ export function ContactSection({
   tokens,
   isLoading = false,
 }: ContactSectionProps) {
-  const { brand, contact, language, palette, services } = config;
+  const { brand, contact, language, palette, services, categoryId } = config;
   const isEn = language === 'en';
   const isDark = palette.surfaceMode === 'dark';
+  const isAuto = categoryId === 'auto';
   const hydrated = useHydrated();
 
   const generalInquiryLabel = isEn
@@ -74,6 +76,7 @@ export function ContactSection({
   const [copiedMessage, setCopiedMessage] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [copiedAddress, setCopiedAddress] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const [clockTick, setClockTick] = useState(() => Date.now());
 
   useEffect(() => {
@@ -97,20 +100,20 @@ export function ContactSection({
   const subtleMeta = isDark ? 'text-zinc-400' : 'text-zinc-500';
   const dividerClass = isDark ? tokens.borderDark : tokens.borderLight;
   const infoTileSurface = isDark
-    ? 'bg-white/[0.02] hover:bg-white/[0.04]'
-    : 'bg-zinc-50/70 hover:bg-white';
+    ? 'bg-white/[0.025] hover:bg-white/[0.045]'
+    : 'bg-zinc-50/75 hover:bg-white';
   const formPanelSurface = isDark
-    ? 'bg-black/25 border-[#D4AF37]/25'
+    ? 'bg-black/30 border-[#D4AF37]/25'
     : 'bg-zinc-50/85 border-[#D4AF37]/30';
   const inputSurface = isDark
-    ? 'bg-zinc-950/60 text-white placeholder:text-zinc-500'
+    ? 'bg-zinc-950/75 text-white placeholder:text-zinc-500'
     : 'bg-white text-zinc-900 placeholder:text-zinc-400';
 
   const waHref = buildWhatsAppUrl(
     contact.whatsapp,
     isEn
-      ? `Hello ${brand.name}, I would like to visit or contact your office in ${contact.neighborhood}.`
-      : `Bonjour ${brand.name}, je souhaite vous joindre concernant vos services à ${contact.neighborhood}.`
+      ? `Hello ${brand.name}, I would like to visit or contact your showroom in ${contact.neighborhood}.`
+      : `Bonjour ${brand.name}, je souhaite prendre contact avec le showroom de ${contact.neighborhood}.`
   );
 
   const copyToClipboard = async (text: string) => {
@@ -153,13 +156,16 @@ export function ContactSection({
   };
 
   const handleCopyAddress = async () => {
-    await copyToClipboard(`${contact.address}, ${contact.city}`);
+    await copyToClipboard(`${contact.address}`);
     setCopiedAddress(true);
     window.setTimeout(() => setCopiedAddress(false), 2000);
   };
 
-  const conakryCommunes = ['Kaloum', 'Dixinn', 'Ratoma', 'Matam', 'Kipé'];
-  const addressSearchText = `${contact.neighborhood} ${contact.address}`.toLowerCase();
+  const handleCopyEmail = async () => {
+    await copyToClipboard(contact.email);
+    setCopiedEmail(true);
+    window.setTimeout(() => setCopiedEmail(false), 2000);
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -219,7 +225,7 @@ export function ContactSection({
           submittedAt: new Date().toISOString(),
         }),
       }).catch(() => {
-        // Static-friendly graceful fallback: WhatsApp and email helpers remain ready
+        // Static-friendly graceful fallback
       });
     }
 
@@ -263,14 +269,6 @@ export function ContactSection({
           }`}
         >
           <div className="absolute inset-x-0 top-0 h-[1.5px] luxe-hairline" aria-hidden="true" />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#D4AF37]/50 rounded-tl-[inherit]"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#CBD5E1]/50 rounded-br-[inherit]"
-          />
 
           <a
             ref={waAnchorRef}
@@ -282,30 +280,30 @@ export function ContactSection({
             tabIndex={-1}
           />
 
-          {/* Left Column: Direct Actions + Location & Contact Tiles */}
-          <div className="lg:col-span-6 space-y-6 min-w-0">
+          {/* Left Column: Direct Actions + Ratoma Showroom Details */}
+          <div className="lg:col-span-6 space-y-5 min-w-0">
             <div className="space-y-3">
               <p
                 className={`inline-flex items-center gap-2 ${tokens.kickerClass}`}
                 style={{ color: 'var(--brand-accent)' }}
               >
                 <span className="inline-flex items-center gap-1.5" aria-hidden="true">
-                  <span className="w-1.5 h-1.5 rotate-45 border border-[#D4AF37]/80 bg-gradient-to-br from-[#D4AF37] to-[#CBD5E1] shadow-[0_0_8px_rgba(212,175,55,0.7)]" />
+                  <span className="w-1.5 h-1.5 rotate-45 border border-[#D4AF37]/80 bg-gradient-to-br from-[#D4AF37] to-[#CBD5E1]" />
                   <span className="inline-block w-4 h-[1.5px] rounded-full bg-gradient-to-r from-[#D4AF37] to-[#CBD5E1]" />
                 </span>
-                <span>{isEn ? 'Direct Contact & Location' : 'Contact & Localisation'}</span>
+                <span>{isEn ? 'Direct Contact & Location' : 'Showroom Ratoma · Contact Direct'}</span>
               </p>
               <h2
                 className={`font-display text-2xl sm:text-3xl font-bold text-balance ${tokens.headingTracking}`}
               >
                 {isEn
-                  ? `Visit us in ${contact.neighborhood}`
-                  : `Passez nous voir à ${contact.neighborhood}`}
+                  ? `Visit our showroom in ${contact.neighborhood}`
+                  : `Passez au showroom à ${contact.neighborhood}, ${contact.city}`}
               </h2>
               <p className={`text-sm sm:text-base leading-relaxed ${mutedText}`}>
                 {isEn
-                  ? 'Write via our quick form, chat directly on WhatsApp, call our line, or save our business card in one tap.'
-                  : 'Envoyez votre message via le formulaire, échangez directement sur WhatsApp, appelez notre ligne ou enregistrez notre fiche contact.'}
+                  ? 'Write via our quick form, chat on WhatsApp, call either showroom line, or save our contact card.'
+                  : 'Écrivez sur WhatsApp, appelez nos lignes showroom ou préparez votre demande via le formulaire.'}
               </p>
             </div>
 
@@ -314,10 +312,10 @@ export function ContactSection({
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`btn-sheen transform-gpu inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 text-sm font-semibold whitespace-nowrap border border-[#D4AF37]/50 transition-all duration-150 hover:opacity-95 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] ${tokens.radiusButton}`}
+                className={`btn-sheen transform-gpu inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 text-sm font-semibold whitespace-nowrap border border-white/20 transition-all duration-150 hover:opacity-95 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] ${tokens.radiusButton}`}
                 style={{
-                  backgroundColor: 'var(--brand-primary)',
-                  color: 'var(--brand-on-primary)',
+                  backgroundColor: isDark ? 'var(--brand-accent)' : 'var(--brand-primary)',
+                  color: isDark ? 'var(--brand-on-accent)' : 'var(--brand-on-primary)',
                 }}
               >
                 <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -356,22 +354,22 @@ export function ContactSection({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-              {/* Address & Google Maps */}
+              {/* Address & Ratoma Orientation (Item 85) */}
               <div
                 className={`luxury-card-rim p-4 border ${dividerClass} ${infoTileSurface} ${tokens.radiusInner} min-w-0 space-y-2.5`}
               >
                 <div className={`flex items-center justify-between gap-2 text-xs font-semibold ${subtleMeta}`}>
-                  <span className="inline-flex items-center gap-2.5">
+                  <span className="inline-flex items-center gap-2">
                     <span className={iconBadgeClass} aria-hidden="true">
                       <MapPin className="w-4 h-4" style={{ color: 'var(--brand-accent)' }} />
                     </span>
-                    <span>{isEn ? 'Address' : 'Adresse à Conakry'}</span>
+                    <span>{isEn ? 'Showroom Address' : 'Adresse Showroom'}</span>
                   </span>
                   <button
                     type="button"
                     onClick={handleCopyAddress}
                     aria-label={isEn ? 'Copy address' : 'Copier l’adresse'}
-                    className={`inline-flex items-center gap-1 min-h-[36px] px-2.5 rounded-lg border text-[11px] font-semibold transition-all duration-150 active:scale-[0.97] ${
+                    className={`inline-flex items-center gap-1 min-h-[34px] px-2.5 rounded-lg border text-[11px] font-semibold transition-all duration-150 active:scale-[0.97] ${
                       copiedAddress
                         ? 'border-[#D4AF37]/75 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
                         : `${dividerClass} hover:border-[#D4AF37]/60`
@@ -390,86 +388,66 @@ export function ContactSection({
                     )}
                   </button>
                 </div>
-                <p className="text-sm font-medium leading-relaxed break-words">{contact.address}</p>
-                <div className="flex flex-wrap items-center gap-1.5" aria-label="Repères Conakry">
-                  {conakryCommunes.map((commune) => {
-                    const isLocal = addressSearchText.includes(
-                      commune.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-                    ) || addressSearchText.includes(commune.toLowerCase());
-                    return (
-                      <span
-                        key={commune}
-                        className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
-                          isLocal
-                            ? 'border-[#D4AF37]/65 bg-[#D4AF37]/15 text-zinc-900 dark:text-[#E8CC6E]'
-                            : `${dividerClass} ${subtleMeta} opacity-75`
-                        }`}
-                      >
-                        {commune}
-                      </span>
-                    );
-                  })}
-                </div>
+                <p className="text-sm font-medium leading-relaxed">{contact.address}</p>
+                {isAuto && (
+                  <p className={`inline-flex items-center gap-1.5 text-xs ${subtleMeta}`}>
+                    <Navigation className="w-3.5 h-3.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                    <span>À 5 min de Kipé · 12 min de Dixinn</span>
+                  </p>
+                )}
                 <a
                   href={contact.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transform-gpu inline-flex items-center gap-1.5 text-xs font-semibold hover:underline min-h-[44px] active:scale-[0.97] transition-transform duration-150"
+                  className="transform-gpu inline-flex items-center gap-1.5 text-xs font-semibold hover:underline min-h-[40px] active:scale-[0.97] transition-transform duration-150"
                   style={{ color: isDark ? '#E8CC6E' : 'var(--brand-primary)' }}
                 >
-                  <span>{isEn ? 'Open in Google Maps' : 'Ouvrir dans Google Maps'}</span>
+                  <span>{isEn ? 'Open in Google Maps' : 'Itinéraire Google Maps'}</span>
                   <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 </a>
               </div>
 
-              {/* Hours */}
+              {/* Hours & Clean GMT+0 Open Status (Item 86) */}
               <div
-                className={`luxury-card-rim p-4 border ${dividerClass} ${infoTileSurface} ${tokens.radiusInner} min-w-0 space-y-2`}
+                className={`luxury-card-rim p-4 border ${dividerClass} ${infoTileSurface} ${tokens.radiusInner} min-w-0 space-y-2.5`}
               >
-                <div className={`flex items-center justify-between gap-2 text-xs font-semibold ${subtleMeta}`}>
-                  <span className="inline-flex items-center gap-2.5">
-                    <span className={iconBadgeClass} aria-hidden="true">
-                      <Clock className="w-4 h-4" style={{ color: 'var(--brand-accent)' }} />
-                    </span>
-                    <span>{isEn ? 'Hours' : 'Horaires'}</span>
+                <div className={`flex items-center gap-2 text-xs font-semibold ${subtleMeta}`}>
+                  <span className={iconBadgeClass} aria-hidden="true">
+                    <Clock className="w-4 h-4" style={{ color: 'var(--brand-accent)' }} />
                   </span>
+                  <span>{isEn ? 'Opening Hours' : 'Horaires d’ouverture'}</span>
                 </div>
-                <p className="text-sm font-medium tabular-nums leading-relaxed break-words">
+                <p className="text-sm font-medium tabular-nums leading-relaxed">
                   {contact.hours}
                 </p>
-                <span
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
+                <p
+                  className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
                     openStatus.isOpen
-                      ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/35'
-                      : 'bg-amber-500/12 text-amber-800 dark:text-amber-300 border-amber-500/35'
+                      ? 'text-emerald-600 dark:text-emerald-300'
+                      : 'text-amber-700 dark:text-amber-300'
                   }`}
                 >
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full ${
-                      openStatus.isOpen ? 'bg-emerald-500' : 'bg-amber-500'
-                    }`}
-                    aria-hidden="true"
-                  />
-                  <span>{openStatus.label}</span>
-                </span>
+                  <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{openStatus.label} (GMT+0)</span>
+                </p>
               </div>
 
-              {/* Phone */}
+              {/* Dual Dealership Phone Lines (Item 83 & 84) */}
               <div
-                className={`luxury-card-rim p-4 border ${dividerClass} ${infoTileSurface} ${tokens.radiusInner} min-w-0 space-y-2`}
+                className={`sm:col-span-2 luxury-card-rim p-4 border ${dividerClass} ${infoTileSurface} ${tokens.radiusInner} min-w-0 space-y-2.5`}
               >
                 <div className={`flex items-center justify-between gap-2 text-xs font-semibold ${subtleMeta}`}>
-                  <span className="inline-flex items-center gap-2.5">
+                  <span className="inline-flex items-center gap-2">
                     <span className={iconBadgeClass} aria-hidden="true">
                       <Phone className="w-4 h-4" style={{ color: 'var(--brand-accent)' }} />
                     </span>
-                    <span>{isEn ? 'Phone' : 'Téléphone'}</span>
+                    <span>{isEn ? 'Direct Showroom Lines' : 'Lignes directes Showroom'}</span>
                   </span>
                   <button
                     type="button"
                     onClick={handleCopyPhone}
-                    aria-label={isEn ? 'Copy phone number' : 'Copier le numéro'}
-                    className={`inline-flex items-center gap-1 min-h-[36px] px-2.5 rounded-lg border text-[11px] font-semibold transition-all duration-150 active:scale-[0.97] ${
+                    aria-label={isEn ? 'Copy primary phone' : 'Copier le numéro WhatsApp'}
+                    className={`inline-flex items-center gap-1 min-h-[34px] px-2.5 rounded-lg border text-[11px] font-semibold transition-all duration-150 active:scale-[0.97] ${
                       copiedPhone
                         ? 'border-[#D4AF37]/75 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
                         : `${dividerClass} hover:border-[#D4AF37]/60`
@@ -483,40 +461,86 @@ export function ContactSection({
                     ) : (
                       <>
                         <Copy className="w-3 h-3 shrink-0" style={{ color: '#D4AF37' }} aria-hidden="true" />
-                        <span>{isEn ? 'Copy' : 'Copier'}</span>
+                        <span>{isEn ? 'Copy WhatsApp' : 'Copier WhatsApp'}</span>
                       </>
                     )}
                   </button>
                 </div>
-                <a
-                  href={buildPhoneHref(contact.phoneDisplay)}
-                  className="transform-gpu inline-flex items-center min-h-[44px] text-sm font-semibold tabular-nums hover:underline active:scale-[0.97] transition-transform duration-150"
-                >
-                  {contact.phoneDisplay}
-                </a>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+                  <a
+                    href={buildPhoneHref(contact.phoneDisplay)}
+                    className="inline-flex flex-col justify-center min-h-[44px] hover:underline"
+                  >
+                    <span className="text-sm font-semibold tabular-nums">{contact.phoneDisplay}</span>
+                    <span className={`text-[11px] ${subtleMeta}`}>
+                      {isEn ? 'WhatsApp & Test-Drive RDV' : 'WhatsApp & RDV Test-Drive'}
+                    </span>
+                  </a>
+                  {contact.secondaryPhoneDisplay && (
+                    <a
+                      href={buildPhoneHref(contact.secondaryPhoneDisplay)}
+                      className="inline-flex flex-col justify-center min-h-[44px] hover:underline"
+                    >
+                      <span className="text-sm font-semibold tabular-nums">
+                        {contact.secondaryPhoneDisplay}
+                      </span>
+                      <span className={`text-[11px] ${subtleMeta}`}>
+                        {isEn ? 'Standard Showroom Ratoma' : 'Standard Showroom Ratoma'}
+                      </span>
+                    </a>
+                  )}
+                </div>
               </div>
 
-              {/* Email */}
+              {/* Fix 1: Single-line Email Card spanning full width so email never splits into .g / n */}
               <div
-                className={`luxury-card-rim p-4 border ${dividerClass} ${infoTileSurface} ${tokens.radiusInner} min-w-0 space-y-2`}
+                className={`sm:col-span-2 luxury-card-rim p-4 border ${dividerClass} ${infoTileSurface} ${tokens.radiusInner} min-w-0 flex flex-wrap items-center justify-between gap-3`}
               >
-                <div className={`flex items-center gap-2.5 text-xs font-semibold ${subtleMeta}`}>
+                <div className="flex items-center gap-3 min-w-0">
                   <span className={iconBadgeClass} aria-hidden="true">
                     <Mail className="w-4 h-4" style={{ color: 'var(--brand-accent)' }} />
                   </span>
-                  <span>Email</span>
+                  <div className="min-w-0">
+                    <p className={`text-[11px] font-semibold uppercase tracking-wide ${subtleMeta}`}>
+                      Email
+                    </p>
+                    <a
+                      href={`mailto:${contact.email}`}
+                      className="inline-flex items-center min-h-[32px] text-[13px] sm:text-sm font-semibold whitespace-nowrap hover:underline"
+                    >
+                      {contact.email}
+                    </a>
+                  </div>
                 </div>
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="transform-gpu inline-flex items-center min-h-[44px] max-w-full text-sm font-medium break-all leading-snug hover:underline active:scale-[0.97] transition-transform duration-150"
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label={isEn ? 'Copy email address' : 'Copier l’adresse e-mail'}
+                  className={`inline-flex items-center gap-1 min-h-[34px] px-2.5 rounded-lg border text-[11px] font-semibold shrink-0 transition-all duration-150 active:scale-[0.97] ${
+                    copiedEmail
+                      ? 'border-[#D4AF37]/75 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                      : `${dividerClass} hover:border-[#D4AF37]/60`
+                  }`}
                 >
-                  {contact.email}
-                </a>
+                  {copiedEmail ? (
+                    <>
+                      <Check className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      <span>{isEn ? 'Copied' : 'Copié'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3 h-3 shrink-0" style={{ color: '#D4AF37' }} aria-hidden="true" />
+                      <span>{isEn ? 'Copy' : 'Copier'}</span>
+                    </>
+                  )}
+                </button>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Interactive Static-Friendly Contact Form */}
+          {/* Right Column: Interactive Static-Friendly Contact Form (Items 87-89) */}
           <div className="lg:col-span-6 min-w-0">
             <div
               className={`relative overflow-hidden p-5 sm:p-6 lg:p-7 border ${formPanelSurface} ${tokens.radiusCard} shadow-sm ring-1 ring-[#CBD5E1]/20 dark:ring-[#CBD5E1]/10`}
@@ -564,10 +588,10 @@ export function ContactSection({
                       href={submittedState.waUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`btn-sheen transform-gpu w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 text-sm font-semibold border border-[#D4AF37]/50 hover:opacity-95 active:scale-[0.97] transition-all duration-150 ${tokens.radiusButton}`}
+                      className={`btn-sheen transform-gpu w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 text-sm font-semibold border border-white/20 hover:opacity-95 active:scale-[0.97] transition-all duration-150 ${tokens.radiusButton}`}
                       style={{
-                        backgroundColor: 'var(--brand-primary)',
-                        color: 'var(--brand-on-primary)',
+                        backgroundColor: isDark ? 'var(--brand-accent)' : 'var(--brand-primary)',
+                        color: isDark ? 'var(--brand-on-accent)' : 'var(--brand-on-primary)',
                       }}
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -746,8 +770,8 @@ export function ContactSection({
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder={
                         isEn
-                          ? 'Describe your project, neighborhood, or preferred schedule...'
-                          : 'Précisez votre besoin, votre quartier à Conakry ou le délai souhaité...'
+                          ? 'Preferred vehicle (Tundra, Range Rover, Prado), commune, or appointment date...'
+                          : 'Précisez le modèle (Tundra, Range Rover, Prado), votre quartier ou le créneau souhaité...'
                       }
                       className={`${inputBaseClass} min-h-[96px] resize-y`}
                     />
@@ -755,11 +779,13 @@ export function ContactSection({
 
                   <button
                     type="submit"
-                    className={`btn-sheen transform-gpu w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 text-sm font-semibold border border-[#D4AF37]/50 hover:opacity-95 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] transition-all duration-150 ${tokens.radiusButton}`}
+                    className={`btn-sheen transform-gpu w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 text-sm font-semibold border border-white/20 hover:opacity-95 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] transition-all duration-150 ${tokens.radiusButton}`}
                     style={{
-                      backgroundColor: 'var(--brand-primary)',
-                      color: 'var(--brand-on-primary)',
-                      boxShadow: '0 10px 24px -8px rgb(var(--brand-primary-rgb) / 0.42)',
+                      backgroundColor: isDark ? 'var(--brand-accent)' : 'var(--brand-primary)',
+                      color: isDark ? 'var(--brand-on-accent)' : 'var(--brand-on-primary)',
+                      boxShadow: isDark
+                        ? '0 10px 24px -8px rgb(var(--brand-accent-rgb) / 0.45)'
+                        : '0 10px 24px -8px rgb(var(--brand-primary-rgb) / 0.42)',
                     }}
                   >
                     <Send className="w-4 h-4 shrink-0" aria-hidden="true" />

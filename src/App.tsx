@@ -166,6 +166,10 @@ export default function App() {
     setConfig(initialConfig);
   };
 
+  const handleToggleSurfaceMode = () => {
+    handleUpdateLayout({ surfaceMode: isDark ? 'light' : 'dark' });
+  };
+
   const sectionOrder = getSectionSequence(effectiveConfig.sectionOrder);
   const surfaceClass = isDark ? tokens.surfaceDark : tokens.surfaceLight;
 
@@ -180,6 +184,17 @@ export default function App() {
       data-accent-style={effectiveConfig.accentStyle}
       data-category-id={effectiveConfig.categoryId}
     >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:text-sm focus:font-semibold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+        style={{
+          backgroundColor: 'var(--brand-accent)',
+          color: 'var(--brand-on-accent)',
+        }}
+      >
+        {effectiveConfig.language === 'en' ? 'Skip to main content' : 'Aller au contenu principal'}
+      </a>
+
       <ScrollProgressBar />
       {!effectiveConfig.isLiveClient && (
         <TemplateTester
@@ -195,10 +210,10 @@ export default function App() {
       <Header
         config={effectiveConfig}
         tokens={tokens}
-        onOpenTester={!effectiveConfig.isLiveClient ? () => setTesterOpen(true) : undefined}
+        onToggleSurfaceMode={handleToggleSurfaceMode}
       />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <Hero config={effectiveConfig} tokens={tokens} />
 
         <SectionDivider />
